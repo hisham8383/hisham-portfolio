@@ -109,7 +109,6 @@ I wanted an agent that could run the front desk end to end, and that a business 
     metrics: [
       { value: "4 wks → 1 hr", label: "monthly compliance reporting" },
       { value: "800", label: "contractors on the standard procedure" },
-      { value: "~90%", label: "less analyst effort" },
       { value: "Template", label: "adopted by other sectors" },
     ],
     tags: ["Online forms", "Data pipelines", "Data quality", "KPI modeling", "Dashboards"],
@@ -144,7 +143,7 @@ Architecture, end-to-end pipelines, KPI definition and standardization, and alig
 
 - Compliance reporting went from **~4 weeks to ~1 hour**
 - Adopted as the **standard reporting procedure by all 800 contractors**
-- Analyst effort dropped by **~90%**, with far fewer errors and inconsistencies
+- Far fewer errors and inconsistencies
 - Leadership trusted the numbers, and the process became auditable
 - It became a dependency for other dashboards and a **template adopted by other sectors**
 
@@ -156,7 +155,7 @@ Architecture, end-to-end pipelines, KPI definition and standardization, and alig
     title: "EnviroGPT",
     org: "NEOM",
     year: "2024–2026",
-    role: "Architect & builder",
+    role: "ML & RAG lead",
     summary:
       "A chatbot for NEOM's environment teams that answers questions from the organization's environmental documentation, using retrieval-augmented generation.",
     problem:
@@ -165,7 +164,7 @@ Architecture, end-to-end pipelines, KPI definition and standardization, and alig
       "A RAG chatbot on Palantir Foundry: the relevant environmental documents are indexed, and each answer is generated from the passages retrieved for the question.",
     outcome:
       "Environment teams get answers grounded in NEOM's own documentation directly in chat, instead of digging through files.",
-    tags: ["GenAI", "RAG", "Chatbot", "Palantir Foundry"],
+    tags: ["Palantir Foundry search", "Llama on Groq", "RAG", "GenAI", "Chatbot"],
     confidential: true,
     flow: [
       { title: "Environmental docs", detail: "Relevant documentation collected" },
@@ -190,9 +189,25 @@ EnviroGPT is a chatbot that answers those questions from the documentation itsel
 
 It was built on Palantir Foundry alongside NEOM's other environmental data work.
 
+## Stack
+
+Palantir Foundry search, Llama on Groq, RAG.
+
+## Validation
+
+Figures are checked against source data, with rule checks that raise alerts, and staff review.
+
+## Evaluation
+
+A question test set is compared against answers written by the environment team, tracking accuracy and hallucination rates.
+
 ## Who used it
 
 NEOM's environment teams, as a faster way to get answers from their documentation.
+
+## Impact
+
+EnviroGPT became the environment team's central source for documentation and queries, cutting the time they spent by about 90%.
 
 *Details are kept high-level because this is internal NEOM work.*
 `,
@@ -209,12 +224,12 @@ NEOM's environment teams, as a faster way to get answers from their documentatio
     built:
       "An event-triggered document pipeline with chunking, embeddings and semantic search, plus an AI summarization layer feeding reports and dashboards.",
     outcome:
-      "Tender processing went from weeks to hours with ~90% less manual effort. Other teams reused it as the reference workflow for document automation.",
+      "Tender processing went from weeks to hours. Other teams reused it as the reference workflow for document automation.",
     metrics: [
       { value: "Weeks → hours", label: "tender processing time" },
-      { value: "~90%", label: "less manual effort" },
+      { value: "Reference workflow", label: "reused by other teams" },
     ],
-    tags: ["RAG", "Embeddings", "Semantic search", "LLM summarization", "Dashboards"],
+    tags: ["RAG", "Llama on Groq", "Embeddings", "Semantic search", "LLM summarization", "Dashboards"],
     confidential: true,
     flow: [
       { title: "Tender documents", detail: "Uploads & central repositories" },
@@ -237,6 +252,7 @@ The flow is simple to say and took care to get right: **tender documents → aut
 - **Semantic processing** chunks and embeds the content and indexes it for semantic search, so it's queryable at scale instead of locked in PDFs.
 - **AI summarization** produces executive-ready summaries that surface key points, risks and side-by-side comparisons across bids.
 - **Delivery** happens through reports and dashboards that committees and leadership already use.
+- **Validation:** summaries are validated against the source documents with rule checks, alerts and human review, tracking accuracy and hallucination rates.
 
 ## My role
 
@@ -245,7 +261,7 @@ Mostly hands-on: I designed and built the ingestion pipeline, extraction and sem
 ## Outcome
 
 - Tender processing went from **weeks to hours**
-- Manual effort dropped by **~90%**, and evaluations became more accurate and consistent
+- Evaluations became more accurate and consistent
 - It fed downstream analytics and became the **reference workflow** other teams reused for document-driven automation
 
 *Details are kept high-level because this is internal NEOM work.*
@@ -264,7 +280,7 @@ Mostly hands-on: I designed and built the ingestion pipeline, extraction and sem
     built:
       "CI/CD with tests, image builds, security scanning and gated infra changes; declarative IaC for every environment; a shared Kubernetes runtime with central ingress, secrets, RBAC and observability.",
     outcome:
-      "Releases went from every ~6 months to every 2 weeks, onboarding from 6 weeks to 2, publishing cycle times dropped 75%, and helpdesk resolution times improved 150%.",
+      "Releases went from every ~6 months to every 2 weeks, onboarding from 6 weeks to 2, publishing cycle times dropped 75%, and helpdesk ticket resolution became 2.5x faster.",
     tags: ["CI/CD", "Infrastructure as Code", "Kubernetes", "Observability", "RBAC"],
     confidential: true,
   },
@@ -274,7 +290,7 @@ Mostly hands-on: I designed and built the ingestion pipeline, extraction and sem
     org: "NEOM",
     role: "Builder",
     summary:
-      "Interactive dashboards covering projects by status, compliance metrics, complaints and exceedances, regional breakdowns, and diesel generator locations.",
+      "Part of EnviroGPT. Interactive dashboards covering projects by status, compliance metrics, complaints and exceedances, regional breakdowns, and diesel generator locations.",
     tags: ["React", "Data visualization", "Maps"],
     confidential: true,
   },
@@ -284,7 +300,7 @@ Mostly hands-on: I designed and built the ingestion pipeline, extraction and sem
     org: "NEOM",
     role: "Builder",
     summary:
-      "End-to-end pipeline that extracts content from PowerPoint files, with OCR fallback, slide quality checks, and logging, productionized in Foundry.",
+      "Part of Tender360. End-to-end pipeline that extracts content from PowerPoint files, with OCR fallback, slide quality checks, and logging, productionized in Foundry.",
     tags: ["Python", "pytesseract", "Tesseract", "Pillow", "Palantir Foundry"],
     confidential: true,
   },

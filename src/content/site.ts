@@ -51,6 +51,9 @@ export const SKILLS = [
   "LLM agents",
   "RAG",
   "Evals",
+  "Llama / Groq",
+  "Embeddings & semantic search",
+  "LLM summarization",
   "Palantir Foundry",
   "FastAPI",
   "PostgreSQL",
@@ -69,11 +72,11 @@ export const QUICK_FACTS = [
   "Built EnviroGPT, a RAG chatbot over NEOM's environmental documentation for the environment teams.",
   "Advised NEOM's Deputy CEO's Office; led delivery from requirements through adoption across AI, data and DevOps.",
   "Shipped an eval-gated bilingual WhatsApp agent: 138/138 eval runs at ~$0.003 per conversation.",
-  "7+ years across IBM, NEOM and EPAM. M.S. Computer Science (KAUST), B.S. (UMass Amherst).",
+  "7+ years across IBM, NEOM and EPAM. M.S. Computer Science (KAUST, GPA 3.70; coursework incl. Deep Learning for Visual Computing), B.S. (UMass Amherst).",
 ];
 
 export const CREDENTIALS = [
-  "M.S. Computer Science, KAUST",
+  "M.S. Computer Science, KAUST · GPA 3.70",
   "B.S. Computer Science, UMass Amherst",
   "Palantir Foundry Data Engineer",
   "Palantir Foundry App Developer",
@@ -96,7 +99,7 @@ export const EXPERIENCE: TimelineEntry[] = [
     org: "AI agents for small businesses",
     location: "Dammam, Saudi Arabia",
     summary:
-      "Design, build and run WhatsApp front-desk agents for clinics, salons and law firms in Saudi Arabia.",
+      "Build WhatsApp front-desk agents for clinics, salons and law firms in Saudi Arabia.",
     highlights: [
       "Bilingual agent tuned for Gulf Arabic: FAQs, bookings, reminders, lead follow-ups and human handoff.",
       "Eval-gated releases: 46 scripted conversations × 3 runs, 138/138 passing at ~$0.003 per conversation.",
@@ -114,10 +117,12 @@ export const EXPERIENCE: TimelineEntry[] = [
     highlights: [
       "Owned deployments to production on GCP and OpenShift with Docker, Terraform and ArgoCD (GitOps), including secrets, TLS and LDAP/SAML authentication.",
       "Developed the Speech-to-Text feature for the client's HR agent, debugging it on the client's network through to a working production deployment.",
+      "Built an enterprise AI assistant platform of Python microservices: LLM agents, RAG retrieval with pgvector, Prefect-run ingestion and ETL, with Langfuse tracing and Promptfoo evals.",
+      "Built an event-driven analytics pipeline on Redis Streams and FastStream, with consumer groups, lag tracking and a Prometheus metrics endpoint.",
       "Wrote Python connection tests early in the engagement that surfaced client-network issues before they could block deployment.",
       "Designed PostgreSQL schemas and data distribution, consolidated migrations, and automated their execution on service startup.",
     ],
-    tags: ["DevOps", "OpenShift", "ArgoCD", "Terraform", "Speech-to-Text", "PostgreSQL"],
+    tags: ["DevOps", "OpenShift", "ArgoCD", "Terraform", "Speech-to-Text", "PostgreSQL", "Redis Streams"],
   },
   {
     period: "Jan 2024 — Jun 2026",
@@ -128,7 +133,8 @@ export const EXPERIENCE: TimelineEntry[] = [
       "Trusted technical advisor to the Deputy CEO's Office: scoped AI and data solutions and presented designs and decision-intelligence tools to senior leadership.",
     highlights: [
       "Built ESRA, the app contractors use for monthly environmental submissions: reporting went from ~4 weeks to ~1 hour, adopted by all 800 contractors.",
-      "Built EnviroGPT, a RAG chatbot that answers NEOM environment teams' questions from indexed environmental documentation.",
+      "Led the ML and RAG work on EnviroGPT, the environment team's RAG assistant over indexed environmental documentation.",
+      "Built Tender360's LLM summarization for the NEOM Tender Committee.",
       "Built LLM and RAG solutions in Palantir Foundry and led design of an environmental data platform unifying multiple waste and compliance systems.",
       "Designed GCP networking and storage for enterprise data platforms and set DevOps and CI/CD standards across internal apps.",
     ],
@@ -140,9 +146,9 @@ export const EXPERIENCE: TimelineEntry[] = [
     org: "NEOM",
     location: "Tabuk, Saudi Arabia",
     summary:
-      "Built the delivery and service platforms NEOM's internal teams ran on, and led a team of 10 consultants.",
+      "Built the delivery and service platforms NEOM's internal teams ran on. As Senior DevOps Specialist, led a team of 10 consultants.",
     highlights: [
-      "Delivered a centralized helpdesk platform that improved resolution times by 150%.",
+      "Delivered a centralized helpdesk platform that made ticket resolution 2.5x faster.",
       "Cut developer onboarding from 6 weeks to 2 and application publishing cycle times by 75%.",
       "Automated OCI provisioning, integrated CI/CD across teams, and ran licensing and compliance for 1,000+ users.",
     ],
